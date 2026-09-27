@@ -1,0 +1,1 @@
+add_executable(algo_lab01 main.cpp)

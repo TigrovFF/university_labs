@@ -1,6 +1,7 @@
-cmake_minimum_required(VERSION 4.3)
-project(university_labs)
+cmake_minimum_required(VERSION 3.20)
+project(UniversityLabs CXX)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(university_labs main.cpp)
+add_subdirectory(course_algorithms)
