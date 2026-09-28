@@ -1,0 +1,1 @@
+add_executable(pf_lab01 main.cpp)
