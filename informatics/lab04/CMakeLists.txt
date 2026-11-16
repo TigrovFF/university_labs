@@ -1,0 +1,1 @@
+add_executable(inf_lab04 main.cpp)

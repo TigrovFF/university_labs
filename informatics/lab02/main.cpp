@@ -43,7 +43,7 @@ int main() {
         if (isinf(sum)) {
             cout << "Ошибка! Произошло переполнение, число слишком большое!\n";
         } else {
-            cout << fixed << setprecision(2);
+            cout << setprecision(2);
             cout << "Результат: " << sum << "\n";
         }
         YesNo = ContinueChoice();

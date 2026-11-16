@@ -109,6 +109,7 @@ void fillRandom(int* arr, int n) {
         arr[i] = 1 + rand() % 100;
     }
 }
+
 void fillConsole(int* arr, int n) {
     for (int i = 0; i < n; ++i) {
         cout << "Введите натуральное число[" << i << "]: ";
