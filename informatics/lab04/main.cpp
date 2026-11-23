@@ -1,76 +1,67 @@
 #include <iostream>
 #include <fstream>
-#include <sstream>
 #include <string>
-#include <vector>
-#include <algorithm>
+#include <limits>
 
 using namespace std;
 
 string readFile(const string& filename) {
     ifstream file(filename);
     if (!file.is_open()) {
-        throw runtime_error("File not found: " + filename);
+        cout << "File not found: " << filename << endl;
+        return "";
     }
-    ostringstream ss;
-    ss << file.rdbuf();
-    return ss.str();
+    return string((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
 }
 
-string longestCommonSubstring(const string& s1, const string& s2) {
-    const string& a = (s1.size() >= s2.size()) ? s1 : s2;
-    const string& b = (s1.size() >= s2.size()) ? s2 : s1;
-
-    vector<size_t> prev(b.size() + 1, 0);
-    vector<size_t> curr(b.size() + 1, 0);
-
+string longestCommonSubstring(const string& a, const string& b) {
     size_t maxLen = 0;
-    size_t endIdx = 0;
+    size_t bestPos = 0;
+    for (size_t i = 0; i < a.size(); i++) {
+        for (size_t j = 0; j < b.size(); j++) {
+            size_t len = 0;
 
-    for (size_t i = 1; i <= a.size(); ++i) {
-        for (size_t j = 1; j <= b.size(); ++j) {
-            if (a[i - 1] == b[j - 1]) {
-                curr[j] = prev[j - 1] + 1;
-                if (curr[j] > maxLen) {
-                    maxLen = curr[j];
-                    endIdx = i;
-                }
-            } else {
-                curr[j] = 0;
+            while (i + len < a.size() && j + len < b.size() && a[i + len] == b[j + len]) {
+                len++;
+            }
+
+            if (len > maxLen) {
+                maxLen = len;
+                bestPos = i;
             }
         }
-        swap(prev, curr);
     }
 
-    return a.substr(endIdx - maxLen, maxLen);
+    return a.substr(bestPos, maxLen);
 }
 
 int main() {
-    cout << "Longest common substring\n";
+    string file1, file2;
+    char answer;
 
-    while (true) {
-        string fn1, fn2;
+    do {
+        cout << "Input a filename>";
+        getline(cin, file1);
 
         cout << "Input a filename>";
-        if (!getline(cin, fn1)) break;
+        getline(cin, file2);
 
-        cout << "Input a filename>";
-        if (!getline(cin, fn2)) break;
+        string text1 = readFile(file1);
+        string text2 = readFile(file2);
 
-        try {
-            string text1 = readFile(fn1);
-            string text2 = readFile(fn2);
-            cout << "Result: '" << longestCommonSubstring(text1, text2) << "'\n";
-        } catch (const exception& e) {
-            cerr << "Error: " << e.what() << '\n';
+        if (text1.empty() || text2.empty()) {
+            cout << "One of the files is empty or unavailable." << endl;
+        }
+        else {
+            string result = longestCommonSubstring(text1, text2);
+            cout << "Result: '" << result << "'" << endl;
         }
 
         cout << "Continue? (Y/N)>";
-        string ans;
-        if (!getline(cin, ans) || ans.empty() || (ans[0] != 'Y' && ans[0] != 'y')) {
-            break;
-        }
-    }
+        cin >> answer;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    } while (answer == 'Y' || answer == 'y');
 
     return 0;
 }
